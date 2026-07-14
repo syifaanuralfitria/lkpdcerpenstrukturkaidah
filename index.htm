@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Interaktif: Struktur & Kebahasaan Cerpen (HOTS)</title>
+    <style>
+        :root {
+            --bg-color: #FAF5F5; /* Soft pastel pink background */
+            --card-bg: #FFFFFF;
+            --primary-accent: #B2C8DF; /* Pastel blue */
+            --secondary-accent: #C4DFAA; /* Pastel green */
+            --warning-accent: #F5E8C7; /* Pastel yellow */
+            --text-main: #4A4A4A;
+            --text-muted: #7A7A7A;
+            --border-color: #E2DCC8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 10px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        h1 {
+            color: #6D8299;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .section-title {
+            background-color: var(--primary-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .text-stimulus {
+            background-color: #F8F9FA;
+            padding: 20px;
+            border-left: 5px solid var(--primary-accent);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .question-card {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* Pilihan Ganda Styling */
+        .option-label {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #FAFAFA;
+            border: 1px solid #EEEEEE;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-label:hover {
+            background-color: #F0F4F8;
+            border-color: var(--primary-accent);
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #6D8299;
+        }
+
+        /* Mengurutkan Styling */
+        .sortable-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sortable-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .sortable-list li .text-content {
+            flex-grow: 1;
+            padding-right: 15px;
+        }
+
+        .sort-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sort-btn {
+            background-color: var(--primary-accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            padding: 4px 10px;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+
+        .sort-btn:hover { background-color: #6D8299; }
+        .sort-btn:disabled { background-color: #D3D3D3; cursor: not-allowed; }
+
+        /* Pembahasan Styling */
+        .pembahasan {
+            display: none;
+            background-color: var(--warning-accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #5C4B2E;
+            border-left: 4px solid #E6B95C;
+        }
+
+        .pembahasan strong { color: #A67C00; }
+
+        /* Submit Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--secondary-accent);
+            color: #3C5724;
+            border: none;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: transform 0.2s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(196, 223, 170, 0.5);
+        }
+
+        .btn-submit:hover { background-color: #A9CA8D; transform: translateY(-2px); }
+
+        /* Result Panel */
+        #result-panel {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #F8F9FA;
+            border: 2px solid var(--primary-accent);
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border: 6px solid var(--secondary-accent);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #3C5724;
+            margin: 0 auto 20px auto;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .sortable-list li { flex-direction: column; align-items: stretch; }
+            .sort-controls { flex-direction: row; justify-content: flex-end; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>LKPD Interaktif: Bahasa Indonesia</h1>
+        <div class="subtitle">Analisis Struktur & Kaidah Kebahasaan Teks Cerpen | Tingkat: HOTS | Kelas: XI SMA</div>
+    </header>
+
+    <form id="lkpd-form">
+        
+        <!-- BAGIAN 1: PG TUNGGAL -->
+        <div class="section-title">A. Pilihan Ganda Tunggal (HOTS)</div>
+        
+        <div class="text-stimulus">
+            <strong>Kutipan untuk Soal 1 - 3:</strong><br>
+            "Sudah belasan tahun Mbah Karyo menjadi penunggu perlintasan kereta tanpa palang pintu. Bukan gaji yang ia kejar, melainkan nyawa-nyawa yang sering melayang karena lengah. Namun, sore itu, klakson kereta menderu tak biasa, membawa serta bayangan maut. Sebuah mobil sedan mogok tepat di tengah rel. Di usianya yang renta, kaki Mbah Karyo tak lagi secepat dulu, namun hatinya tak pernah menua untuk sebuah pengorbanan."
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">1. Berdasarkan struktur teks cerpen, kutipan di atas secara berurutan memuat tahapan...</div>
+            <label class="option-label"><input type="radio" name="q1" value="A"> A. Orientasi yang melompat langsung ke Resolusi.</label>
+            <label class="option-label"><input type="radio" name="q1" value="B"> B. Evaluasi yang diikuti oleh Komplikasi.</label>
+            <label class="option-label"><input type="radio" name="q1" value="C"> C. Orientasi yang transisi menuju Komplikasi.</label>
+            <label class="option-label"><input type="radio" name="q1" value="D"> D. Abstrak yang dilanjutkan dengan Koda.</label>
+            <label class="option-label"><input type="radio" name="q1" value="E"> E. Komplikasi murni tanpa pengenalan tokoh.</label>
+            <div class="pembahasan" id="pembahasan-1">
+                <strong>Pembahasan:</strong> Jawaban C. Kalimat awal mengenalkan siapa Mbah Karyo dan latar belakangnya (Orientasi), lalu disambung dengan peristiwa mobil mogok dan klakson kereta (awal mula munculnya masalah/Komplikasi).
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">2. Frasa "hatinya tak pernah menua" pada kalimat terakhir mengandung majas... yang memiliki makna tersirat bahwa...</div>
+            <label class="option-label"><input type="radio" name="q2" value="A"> A. Hiperbola; Mbah Karyo memaksakan diri di luar kemampuannya.</label>
+            <label class="option-label"><input type="radio" name="q2" value="B"> B. Personifikasi; Jantung Mbah Karyo masih sangat sehat.</label>
+            <label class="option-label"><input type="radio" name="q2" value="C"> C. Metafora; Semangat kepedulian Mbah Karyo tidak pernah luntur oleh usia.</label>
+            <label class="option-label"><input type="radio" name="q2" value="D"> D. Metonimia; Hati adalah simbol dari fisik yang kuat.</label>
+            <label class="option-label"><input type="radio" name="q2" value="E"> E. Litotes; Mbah Karyo merendahkan kemampuannya di depan orang lain.</label>
+            <div class="pembahasan" id="pembahasan-2">
+                <strong>Pembahasan:</strong> Jawaban C. Hati tidak bisa "menua" secara fisik seperti tubuh. Ini adalah kiasan (metafora) yang berarti semangat atau tekad kepeduliannya tetap besar meskipun tubuh fisiknya melemah.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">3. Jika Anda harus memprediksi kelanjutan logis (resolusi) yang mempertahankan nilai moral dari kutipan tersebut, tindakan yang paling tepat adalah...</div>
+            <label class="option-label"><input type="radio" name="q3" value="A"> A. Mbah Karyo lari mencari bantuan warga sekitar.</label>
+            <label class="option-label"><input type="radio" name="q3" value="B"> B. Mobil tersebut tertabrak, namun pengemudi sudah menyelamatkan diri.</label>
+            <label class="option-label"><input type="radio" name="q3" value="C"> C. Mbah Karyo berteriak memperingatkan dari jauh hingga suaranya habis.</label>
+            <label class="option-label"><input type="radio" name="q3" value="D"> D. Mbah Karyo menerjang maju menarik pengemudi keluar meski ia sendiri terluka.</label>
+            <label class="option-label"><input type="radio" name="q3" value="E"> E. Kereta api berhasil mengerem mendadak tepat 1 sentimeter di depan mobil.</label>
+            <div class="pembahasan" id="pembahasan-3">
+                <strong>Pembahasan:</strong> Jawaban D. Karena narasi membangun "hatinya tak pernah menua untuk sebuah pengorbanan", maka kelanjutan cerita (resolusi) yang konsisten secara psikologis dengan tokoh adalah tindakan pengorbanan fisik yang nyata.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">4. "Gadis itu membisu. Matanya menerawang ke luar jendela, menatap rinai hujan yang seolah sedang menertawakan kehampaannya."<br>Kaidah kebahasaan dominan yang digunakan pengarang untuk membangun suasana pada kalimat di atas adalah...</div>
+            <label class="option-label"><input type="radio" name="q4" value="A"> A. Penggunaan kalimat retoris.</label>
+            <label class="option-label"><input type="radio" name="q4" value="B"> B. Penggunaan kata kerja material.</label>
+            <label class="option-label"><input type="radio" name="q4" value="C"> C. Penggunaan kalimat pasif.</label>
+            <label class="option-label"><input type="radio" name="q4" value="D"> D. Penggunaan majas personifikasi.</label>
+            <label class="option-label"><input type="radio" name="q4" value="E"> E. Penggunaan ungkapan kedaerahan.</label>
+            <div class="pembahasan" id="pembahasan-4">
+                <strong>Pembahasan:</strong> Jawaban D. "rinai hujan yang seolah sedang menertawakan" adalah personifikasi (menganggap benda mati memiliki sifat manusia) untuk memperkuat suasana sedih/hampa.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">5. Ciri khas kebahasaan teks cerpen sering menggunakan kata ganti (pronomina). Jika sebuah cerpen didominasi kata ganti "aku" dan menceritakan pengalaman emosional yang mendalam, hal ini menunjukkan pengarang menggunakan sudut pandang...</div>
+            <label class="option-label"><input type="radio" name="q5" value="A"> A. Orang ketiga serba tahu.</label>
+            <label class="option-label"><input type="radio" name="q5" value="B"> B. Orang pertama pelaku utama.</label>
+            <label class="option-label"><input type="radio" name="q5" value="C"> C. Orang pertama pelaku sampingan.</label>
+            <label class="option-label"><input type="radio" name="q5" value="D"> D. Orang ketiga pengamat.</label>
+            <label class="option-label"><input type="radio" name="q5" value="E"> E. Campuran.</label>
+            <div class="pembahasan" id="pembahasan-5">
+                <strong>Pembahasan:</strong> Jawaban B. "Aku" sebagai pusat penceritaan dan menguraikan pengalaman emosional yang mendalam merupakan ciri sudut pandang orang pertama pelaku utama.
+            </div>
+        </div>
+
+        <!-- BAGIAN 2: PG KOMPLEKS -->
+        <div class="section-title" style="margin-top: 30px;">B. Pilihan Ganda Kompleks (Pilih 2 atau lebih yang benar)</div>
+
+        <div class="question-card">
+            <div class="question-text">6. Manakah dari pernyataan berikut yang merupakan ciri kaidah kebahasaan teks cerpen? (Pilih 2)</div>
+            <label class="option-label"><input type="checkbox" name="q6" value="A"> A. Banyak menggunakan kata kerja tindakan (material) untuk mendeskripsikan peristiwa.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="B"> B. Selalu menggunakan bahasa formal dan baku sesuai EYD.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="C"> C. Mengandung kalimat langsung dalam bentuk dialog tokoh.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="D"> D. Bersifat objektif dan tidak menyertakan opini pengarang.</label>
+            <div class="pembahasan" id="pembahasan-6">
+                <strong>Pembahasan:</strong> Jawaban A dan C. Cerpen banyak menggunakan kata kerja tindakan untuk membangun plot dan kalimat langsung untuk dialog. Cerpen tidak selalu formal/baku dan bersifat subjektif.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">7. "Langit Jakarta sore itu memerah, seperti darah yang mengalir dari luka yang tak kasat mata. Budi menatap jalanan yang macet dengan perasaan muak."<br>Analisislah kutipan di atas. Pernyataan yang tepat adalah... (Pilih 2)</div>
+            <label class="option-label"><input type="checkbox" name="q7" value="A"> A. Kalimat pertama mengandung majas simile/perumpamaan.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="B"> B. Teks tersebut berada pada tahap Koda.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="C"> C. Menggunakan kata sifat untuk mendeskripsikan suasana batin tokoh.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="D"> D. Latar waktu dan tempat tidak tergambar jelas.</label>
+            <div class="pembahasan" id="pembahasan-7">
+                <strong>Pembahasan:</strong> Jawaban A dan C. "seperti darah..." adalah simile. "perasaan muak" menggunakan kata sifat terkait suasana batin. Latar waktu (sore) dan tempat (Jakarta) sangat jelas (D salah).
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">8. Resolusi dalam cerpen yang baik tidak selalu berakhir bahagia (happy ending). Pernyataan yang benar mengenai fungsi tahap resolusi adalah... (Pilih 2)</div>
+            <label class="option-label"><input type="checkbox" name="q8" value="A"> A. Memperkenalkan karakter baru untuk sekuel.</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="B"> B. Menurunkan intensitas ketegangan dari puncak klimaks.</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="C"> C. Memberikan kesimpulan akhir dari nasib yang dialami tokoh utama.</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="D"> D. Merupakan awal mula terjadinya masalah baru. </label>
+            <div class="pembahasan" id="pembahasan-8">
+                <strong>Pembahasan:</strong> Jawaban B dan C. Resolusi adalah penyelesaian, sehingga intensitas konflik menurun (anti-klimaks) dan nasib akhir tokoh terungkap.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">9. Dalam penulisan dialog cerpen (kalimat langsung), kaidah yang harus dipenuhi adalah... (Pilih 2)</div>
+            <label class="option-label"><input type="checkbox" name="q9" value="A"> A. Diapit oleh tanda petik ganda ("...").</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="B"> B. Huruf pertama kalimat langsung diawali huruf kecil.</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="C"> C. Diikuti tanda koma sebelum tanda kutip penutup jika diakhiri dengan klausa pengiring.</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="D"> D. Tidak boleh memuat majas atau kiasan.</label>
+            <div class="pembahasan" id="pembahasan-9">
+                <strong>Pembahasan:</strong> Jawaban A dan C. Dialog diapit tanda petik. Jika ada pengiring setelah dialog (misal: "Aku lapar," kata Budi), maka ditutup koma, bukan titik, sebelum kutip penutup.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">10. Pemanfaatan kata keterangan waktu (adverbia waktu) sangat penting untuk menyusun kronologi cerpen. Manakah kata yang termasuk keterangan waktu lampau yang tepat untuk latar cerpen sejarah? (Pilih 2)</div>
+            <label class="option-label"><input type="checkbox" name="q10" value="A"> A. Lusa</label>
+            <label class="option-label"><input type="checkbox" name="q10" value="B"> B. Syahdan</label>
+            <label class="option-label"><input type="checkbox" name="q10" value="C"> C. Pada masa itu</label>
+            <label class="option-label"><input type="checkbox" name="q10" value="D"> D. Nanti malam</label>
+            <div class="pembahasan" id="pembahasan-10">
+                <strong>Pembahasan:</strong> Jawaban B dan C. "Syahdan" (pada zaman dahulu kala) dan "Pada masa itu" merujuk pada latar waktu masa lampau.
+            </div>
+        </div>
+
+        <!-- BAGIAN 3: MENGURUTKAN -->
+        <div class="section-title" style="margin-top: 30px;">C. Mengurutkan Teks (HOTS)</div>
+        <div class="text-muted" style="margin-bottom: 20px;"><em>Gunakan tombol <strong>▲ (Naik)</strong> dan <strong>▼ (Turun)</strong> pada setiap kotak untuk menyusun urutan yang benar!</em></div>
+
+        <div class="question-card">
+            <div class="question-text">11. Urutkan peristiwa berikut agar membentuk alur maju (Orientasi - Komplikasi - Klimaks - Resolusi)!</div>
+            <ul class="sortable-list" id="q11-list">
+                <li data-id="2"><div class="text-content">Tiba-tiba, pengumuman pengurangan karyawan ditempel di mading. Nama Ayah ada di sana.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="4"><div class="text-content">Dengan pesangon yang tersisa, Ayah memutuskan membuka warung kecil. Keluargaku bisa tersenyum lagi.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="1"><div class="text-content">Keluargaku hidup sederhana di pinggiran kota. Ayah bekerja sebagai buruh pabrik tekstil.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="3"><div class="text-content">Malam itu, Ayah pulang dengan wajah tertunduk lesu, melempar tasnya, dan menangis di pelukan Ibu. Kami kehabisan uang sepeser pun.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+            </ul>
+            <div class="pembahasan" id="pembahasan-11">
+                <strong>Pembahasan:</strong> Urutan yang benar: (1) Pengenalan keluarga, (2) Muncul masalah PHK, (3) Puncak keputusasaan (klimaks), (4) Buka warung (Resolusi).
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">12. Urutkan kalimat acak berikut agar menjadi paragraf deskripsi latar yang padu!</div>
+            <ul class="sortable-list" id="q12-list">
+                <li data-id="3"><div class="text-content">Asap dupa mengepul perlahan dari sudut altar, menyebarkan aroma melati.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="1"><div class="text-content">Ruangan kuno itu terasa sangat pengap dan gelap.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="4"><div class="text-content">Aroma itu justru membuat bulu kudukku meremang di tengah keheningan.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="2"><div class="text-content">Satu-satunya sumber cahaya berasal dari lilin kecil di atas meja kayu lapuk.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+            </ul>
+            <div class="pembahasan" id="pembahasan-12">
+                <strong>Pembahasan:</strong> Urutan yang benar: (1) Gambaran umum ruangan, (2) Detail cahaya, (3) Detail aroma dupa, (4) Reaksi tokoh terhadap aroma tersebut.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">13. Susunlah struktur generik Teks Cerpen berikut dari awal hingga akhir!</div>
+            <ul class="sortable-list" id="q13-list">
+                <li data-id="4"><div class="text-content">Resolusi</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="2"><div class="text-content">Orientasi</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="1"><div class="text-content">Abstrak (Opsional)</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="5"><div class="text-content">Koda (Opsional)</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="3"><div class="text-content">Komplikasi & Klimaks</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+            </ul>
+            <div class="pembahasan" id="pembahasan-13">
+                <strong>Pembahasan:</strong> Struktur cerpen standar: Abstrak -> Orientasi -> Komplikasi/Klimaks -> Resolusi -> Koda.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">14. Urutkan potongan dialog berikut sehingga menjadi percakapan yang masuk akal dan koheren!</div>
+            <ul class="sortable-list" id="q14-list">
+                <li data-id="3"><div class="text-content">"Tapi Bu, saya harus bekerja membantu Ayah setelah sekolah," balas Roni lirih.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="1"><div class="text-content">"Roni, mengapa kamu tertidur lagi di kelasku?" tegur Bu Guru Ratna dengan nada tinggi.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="4"><div class="text-content">Mendengar itu, kemarahan di wajah Bu Ratna seketika menguap, berganti dengan tatapan iba.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="2"><div class="text-content">"Maafkan saya, Bu. Saya sungguh mengantuk," jawab Roni menunduk.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+            </ul>
+            <div class="pembahasan" id="pembahasan-14">
+                <strong>Pembahasan:</strong> Urutan logis: (1) Teguran guru -> (2) Permintaan maaf Roni -> (3) Alasan sesungguhnya -> (4) Reaksi guru berubah empati.
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">15. Urutkan tahapan analisis kebahasaan saat Anda menelaah sebuah teks cerpen dari awal hingga menyimpulkan!</div>
+            <ul class="sortable-list" id="q15-list">
+                <li data-id="4"><div class="text-content">Menyimpulkan karakteristik gaya bahasa khas pengarang (misalnya: puitis, lugas).</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="2"><div class="text-content">Mengidentifikasi kalimat langsung dan tidak langsung.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="1"><div class="text-content">Membaca teks cerpen secara menyeluruh.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+                <li data-id="3"><div class="text-content">Menandai penggunaan majas (gaya bahasa) dan diksi (pilihan kata) yang menonjol.</div><div class="sort-controls"><button type="button" class="sort-btn" onclick="moveUp(this)">▲</button><button type="button" class="sort-btn" onclick="moveDown(this)">▼</button></div></li>
+            </ul>
+            <div class="pembahasan" id="pembahasan-15">
+                <strong>Pembahasan:</strong> Urutan analisis: (1) Membaca keseluruhan, (2) Mengidentifikasi struktur dasar dialog, (3) Menelaah gaya bahasa spesifik/majas, (4) Menarik kesimpulan akhir gaya pengarang.
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="btn-submit" onclick="cekNilai()">Cek Nilai</button>
+
+    </form>
+
+    <div id="result-panel">
+        <div class="score-circle" id="score-display">0</div>
+        <h2 id="feedback-title">Hasil Anda</h2>
+        <p id="feedback-text"></p>
+        <p style="margin-top: 15px; color: var(--text-muted); font-size: 14px;">Silakan gulir ke atas untuk melihat pembahasan masing-masing soal.</p>
+    </div>
+
+</div>
+
+<script>
+    // Fungsi untuk List Mengurutkan (Atas / Bawah)
+    function moveUp(btn) {
+        let li = btn.closest('li');
+        let prev = li.previousElementSibling;
+        if (prev) {
+            li.parentNode.insertBefore(li, prev);
+        }
+    }
+
+    function moveDown(btn) {
+        let li = btn.closest('li');
+        let next = li.nextElementSibling;
+        if (next) {
+            li.parentNode.insertBefore(next, li);
+        }
+    }
+
+    // Fungsi Utama Penilaian
+    function cekNilai() {
+        let score = 0;
+
+        // Kunci Jawaban PG Tunggal (Poin: 6 per soal = 30)
+        const keyTunggal = { q1: "C", q2: "C", q3: "D", q4: "D", q5: "B" };
+        for (let q in keyTunggal) {
+            let selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (selected && selected.value === keyTunggal[q]) score += 6;
+        }
+
+        // Kunci Jawaban PG Kompleks (Poin: 8 per soal = 40. Harus benar persis)
+        const keyKompleks = { 
+            q6: ["A", "C"], 
+            q7: ["A", "C"], 
+            q8: ["B", "C"], 
+            q9: ["A", "C"], 
+            q10: ["B", "C"] 
+        };
+        for (let q in keyKompleks) {
+            let checkboxes = document.querySelectorAll(`input[name="${q}"]:checked`);
+            let userAnswers = Array.from(checkboxes).map(cb => cb.value).sort();
+            let correctAnswers = keyKompleks[q].sort();
+            
+            // Cek kesamaan array
+            if (JSON.stringify(userAnswers) === JSON.stringify(correctAnswers)) {
+                score += 8;
+            }
+        }
+
+        // Kunci Jawaban Mengurutkan (Poin: 6 per soal = 30)
+        // Urutan yang benar berdasarkan data-id yang telah di set dari 1 s/d n
+        const keyUrutan = {
+            "q11-list": ["1", "2", "3", "4"],
+            "q12-list": ["1", "2", "3", "4"],
+            "q13-list": ["1", "2", "3", "4", "5"],
+            "q14-list": ["1", "2", "3", "4"],
+            "q15-list": ["1", "2", "3", "4"]
+        };
+
+        for (let listId in keyUrutan) {
+            let listItems = document.querySelectorAll(`#${listId} li`);
+            let currentOrder = Array.from(listItems).map(li => li.getAttribute('data-id'));
+            
+            if (JSON.stringify(currentOrder) === JSON.stringify(keyUrutan[listId])) {
+                score += 6;
+            }
+        }
+
+        // Tampilkan Pembahasan
+        for (let i = 1; i <= 15; i++) {
+            let pem = document.getElementById(`pembahasan-${i}`);
+            if (pem) pem.style.display = 'block';
+        }
+
+        // Nonaktifkan Tombol dan Input
+        document.getElementById('btn-submit').disabled = true;
+        document.getElementById('btn-submit').style.backgroundColor = '#d3d3d3';
+        document.getElementById('btn-submit').style.cursor = 'not-allowed';
+        document.getElementById('btn-submit').innerText = 'Nilai Sudah Dicek';
+
+        let allInputs = document.querySelectorAll('input');
+        allInputs.forEach(inp => inp.disabled = true);
+        
+        let allButtons = document.querySelectorAll('.sort-btn');
+        allButtons.forEach(btn => btn.disabled = true);
+
+        // Tampilkan Panel Hasil
+        const resultPanel = document.getElementById('result-panel');
+        const scoreDisplay = document.getElementById('score-display');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+
+        resultPanel.style.display = 'block';
+        scoreDisplay.innerText = score;
+
+        if (score >= 85) {
+            feedbackTitle.innerText = "Luar Biasa! 🎉";
+            feedbackTitle.style.color = "#3C5724";
+            scoreDisplay.style.borderColor = "#A9CA8D";
+            feedbackText.innerText = "Anda memiliki kemampuan berpikir tingkat tinggi (HOTS) yang sangat baik dalam menganalisis teks cerpen.";
+        } else if (score >= 60) {
+            feedbackTitle.innerText = "Cukup Bagus! 👍";
+            feedbackTitle.style.color = "#B58900";
+            scoreDisplay.style.borderColor = "#F5E8C7";
+            feedbackText.innerText = "Pemahaman Anda sudah baik, namun perhatikan lagi detail pada analisis majas dan struktur teks. Silakan pelajari bagian pembahasan!";
+        } else {
+            feedbackTitle.innerText = "Tetap Semangat! 💪";
+            feedbackTitle.style.color = "#D9534F";
+            scoreDisplay.style.borderColor = "#FADBD8";
+            feedbackText.innerText = "Jangan menyerah. Analisis teks berstandar HOTS memang butuh latihan. Silakan baca pembahasan pada masing-masing soal di atas.";
+        }
+
+        // Scroll otomatis ke hasil
+        resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
